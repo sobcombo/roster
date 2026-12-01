@@ -1,2765 +1,544 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111111" />
-  <title>Majdur Sena Daily Roster</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111111'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='800' fill='white'%3EMS%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Majdur Sena Roster</title>
   <style>
     :root {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #171717;
+      background: #f6f6f5;
       --black: #111111;
-      --dark: #262626;
-      --muted: #717171;
-      --line: #e8e8e8;
-      --soft: #f6f6f6;
-      --white: #ffffff;
-      --green: #1f7a45;
-      --green-soft: #eaf7ef;
-      --red: #b42318;
-      --red-soft: #fff1f0;
-      --amber: #9a6700;
-      --amber-soft: #fff8df;
-      --blue: #175cd3;
-      --blue-soft: #eff4ff;
-      --shadow: 0 16px 46px rgba(0, 0, 0, 0.07);
-      --radius: 16px;
+      --muted: #707070;
+      --line: #e5e5e5;
+      --soft: #f1f1ef;
+      --green: #146c3a;
+      --red: #a32219;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--black);
-      background: #fafafa;
-      font-family: "Manrope", Arial, sans-serif;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    button:disabled {
-      cursor: not-allowed;
-      opacity: 0.6;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .screen {
-      min-height: 100vh;
-    }
-
-    /* Authentication */
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
 
     .auth-screen {
       display: grid;
+      min-height: 100vh;
+      padding: 20px;
       place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(circle at top left, rgba(0, 0, 0, 0.045), transparent 34%),
-        #fafafa;
     }
-
     .auth-card {
-      width: min(440px, 100%);
-      padding: 40px;
-      background: var(--white);
+      width: min(420px, 100%);
+      padding: 32px;
       border: 1px solid var(--line);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 12px 35px #0000000d;
     }
-
-    .logo {
-      width: 54px;
-      height: 54px;
+    .auth-card h1 { margin: 0 0 8px; text-align: center; }
+    .auth-card > p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    .logo, .brand-mark {
       display: grid;
       place-items: center;
-      margin: 0 auto 22px;
-      color: var(--white);
+      color: #ffffff;
       background: var(--black);
-      border-radius: 16px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
+      font-weight: bold;
     }
-
-    .auth-card h1 {
-      margin: 0 0 7px;
-      text-align: center;
-      font-size: 27px;
-      letter-spacing: -1px;
-    }
-
-    .subtitle {
-      margin: 0 0 28px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      margin-bottom: 20px;
-      background: var(--soft);
-      border-radius: 11px;
-    }
-
-    .tab {
-      padding: 10px;
-      color: var(--muted);
-      background: transparent;
-      border: 0;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .tab.active {
-      color: var(--black);
-      background: var(--white);
-      box-shadow: 0 2px 9px rgba(0, 0, 0, 0.07);
-      font-weight: 800;
+    .logo {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 15px;
+      border-radius: 14px;
     }
 
     label {
       display: block;
-      margin: 15px 0 7px;
+      margin: 14px 0 6px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: bold;
     }
-
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
-      padding: 12px 13px;
-      color: var(--black);
-      background: var(--white);
-      border: 1px solid #d8d8d8;
-      border-radius: 10px;
-      outline: none;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--black);
-      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
-    }
-
-    .password-box {
-      position: relative;
-    }
-
-    .password-box input {
-      padding-right: 75px;
-    }
-
-    .password-toggle {
-      position: absolute;
-      top: 6px;
-      right: 7px;
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      padding: 6px;
-      color: var(--muted);
-      background: transparent;
-      border: 0;
-      border-radius: 7px;
-    }
-
-    .password-toggle:hover {
-      color: var(--black);
-      background: var(--soft);
-    }
-
-    .password-toggle svg {
-      width: 19px;
-      height: 19px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .roster-meta {
-      max-width: 460px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-
-    .roster-meta label {
-      margin-top: 0;
-    }
-
-    .primary-btn,
-    .secondary-btn,
-    .danger-btn,
-    .icon-btn {
-      border-radius: 10px;
-      font-weight: 800;
-      transition: 0.15s ease;
-    }
-
-    .primary-btn {
-      width: 100%;
-      margin-top: 21px;
-      padding: 13px 16px;
-      color: var(--white);
-      background: var(--black);
-      border: 1px solid var(--black);
-    }
-
-    .primary-btn:hover {
-      background: var(--dark);
-    }
-
-    .secondary-btn {
-      padding: 10px 14px;
-      color: var(--black);
-      background: var(--white);
-      border: 1px solid var(--line);
-    }
-
-    .secondary-btn:hover {
-      background: var(--soft);
-    }
-
-    .danger-btn {
-      padding: 10px 14px;
-      color: var(--red);
-      background: var(--red-soft);
-      border: 1px solid #ffd5d2;
-    }
-
-    .message {
-      display: none;
-      margin-top: 15px;
-      padding: 11px 12px;
+      padding: 12px;
+      border: 1px solid #d4d4d4;
       border-radius: 9px;
-      font-size: 13px;
-      line-height: 1.5;
+      color: #171717;
+      background: #ffffff;
     }
-
-    .message.success {
-      display: block;
-      color: var(--green);
-      background: var(--green-soft);
+    textarea { line-height: 1.5; resize: vertical; }
+    .primary, .secondary, .danger {
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #171717;
+      background: #ffffff;
+      font-weight: bold;
     }
-
-    .message.error {
-      display: block;
+    .primary {
+      border-color: var(--black);
+      color: #ffffff;
+      background: var(--black);
+    }
+    .danger {
+      border-color: #f3cbc7;
       color: var(--red);
-      background: var(--red-soft);
+      background: #fff2f0;
     }
-
-    .message.info {
-      display: block;
-      color: var(--blue);
-      background: var(--blue-soft);
-    }
-
-    /* App */
+    .auth-card .primary { width: 100%; margin-top: 18px; }
+    .status { min-height: 20px; margin-top: 12px; font-size: 13px; }
+    .status.error { color: var(--red); }
+    .status.success { color: var(--green); }
 
     .topbar {
       position: sticky;
+      z-index: 5;
       top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px max(18px, calc((100% - 1240px) / 2));
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(16px);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 800;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      color: var(--white);
-      background: var(--black);
-      border-radius: 11px;
-      font-size: 10px;
-      letter-spacing: 0.6px;
-    }
-
-    .user-area {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-    }
-
-    .user-pill {
-      padding: 8px 11px;
-      background: var(--soft);
-      border-radius: 20px;
-      font-weight: 700;
-    }
-
-    .page {
-      max-width: 1240px;
-      margin: auto;
-      padding: 28px 20px 60px;
-    }
-
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .nav button {
-      padding: 10px 14px;
-      color: var(--muted);
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .nav button.active {
-      color: var(--white);
-      background: var(--black);
-      border-color: var(--black);
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .hero {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-
-    .hero h2 {
-      margin: 0 0 6px;
-      font-size: 29px;
-      letter-spacing: -1.1px;
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .date-chip {
-      min-width: 170px;
-      padding: 10px 13px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .toolbar,
-    .card,
-    .calendar-wrap,
-    .summary-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: minmax(170px, 240px) 1fr auto;
-      gap: 12px;
-      align-items: end;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .toolbar label {
-      margin-top: 0;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .day-note {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .day-note strong {
-      color: var(--black);
-    }
-
-    .status-strip {
-      display: none;
-      margin-bottom: 16px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .status-strip.show {
-      display: block;
-    }
-
-    .status-strip.info {
-      color: var(--blue);
-      background: var(--blue-soft);
-    }
-
-    .status-strip.success {
-      color: var(--green);
-      background: var(--green-soft);
-    }
-
-    .status-strip.error {
-      color: var(--red);
-      background: var(--red-soft);
-    }
-
-    .locations-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 22px 0 12px;
-    }
-
-    .locations-head h3 {
-      margin: 0;
-      font-size: 17px;
-    }
-
-    .add-location-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      color: var(--white);
-      background: var(--black);
-      border: 1px solid var(--black);
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .quick-add-location {
-      justify-content: center;
-      width: 100%;
-      min-height: 48px;
-      margin: 0 0 18px;
-    }
-
-    .plus {
-      display: inline-grid;
-      place-items: center;
-      width: 18px;
-      height: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 50%;
-      font-size: 15px;
-      line-height: 1;
-    }
-
-    .locations-list {
-      display: grid;
-      gap: 13px;
-    }
-
-    .location-card {
-      position: relative;
-      padding: 18px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .location-top {
-      display: grid;
-      grid-template-columns: minmax(190px, 1.1fr) minmax(120px, 0.55fr) minmax(120px, 0.55fr) 38px;
-      gap: 10px;
-      align-items: end;
-      margin-bottom: 13px;
-    }
-
-    .field label {
-      margin-top: 0;
-    }
-
-    .shift-time-inputs {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      align-items: center;
-      gap: 7px;
-    }
-
-    .shift-time-inputs input {
-      min-width: 0;
-      padding: 10px 8px;
-    }
-
-    .shift-time-inputs span {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .remove-location {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      color: var(--red);
-      background: var(--red-soft);
-      border: 1px solid #ffd7d4;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .remove-location:hover {
-      transform: scale(1.03);
-    }
-
-    .staff-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-
-    .staff-title-row h4 {
-      margin: 0;
-      font-size: 12px;
-    }
-
-    .add-staff-btn {
-      padding: 7px 10px;
-      color: var(--black);
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .staff-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .staff-row {
-      display: grid;
-      grid-template-columns: minmax(180px, 1fr) minmax(150px, 0.7fr) 34px;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .staff-row select,
-    .staff-row input {
-      padding: 10px 11px;
-      font-size: 12px;
-    }
-
-    .remove-staff {
-      width: 34px;
-      height: 34px;
-      color: var(--muted);
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    .remove-staff:hover {
-      color: var(--red);
-      background: var(--red-soft);
-    }
-
-    .save-bar {
-      position: sticky;
-      bottom: 14px;
-      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-top: 20px;
-      padding: 13px 14px;
-      background: rgba(255, 255, 255, 0.96);
+      padding: 12px max(16px, calc((100% - 1180px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: #fffffff2;
+      backdrop-filter: blur(12px);
+    }
+    .brand, .user-area, .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { font-weight: bold; }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 11px;
+    }
+    .user-area { font-size: 12px; }
+    .pill { padding: 8px 10px; border-radius: 20px; background: var(--soft); }
+    .page { max-width: 1180px; margin: auto; padding: 24px 18px 70px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .nav button {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #555555;
+      background: #ffffff;
+      font-weight: bold;
+    }
+    .nav button.active { border-color: var(--black); color: #ffffff; background: var(--black); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .heading h2 { margin: 0 0 6px; font-size: 26px; }
+    .heading p, .muted { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .panel {
+      margin-bottom: 16px;
+      padding: 18px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
-      backdrop-filter: blur(16px);
+      background: #ffffff;
+      box-shadow: 0 8px 24px #00000008;
     }
-
-    .save-bar p {
+    .grid-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .row { flex-wrap: wrap; gap: 9px; }
+    .card-list { display: grid; gap: 12px; }
+    .roster-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .roster-card-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+    .roster-card h3 { margin: 0; font-size: 15px; }
+    .roster-card time, .anon { color: var(--muted); font-size: 11px; }
+    .roster-text {
       margin: 0;
-      color: var(--muted);
-      font-size: 12px;
+      padding: 12px;
+      overflow-wrap: anywhere;
+      border-radius: 9px;
+      background: #f7f7f6;
+      font: 13px/1.6 Arial, sans-serif;
+      white-space: pre-wrap;
     }
-
-    .save-bar .primary-btn {
-      width: auto;
-      min-width: 145px;
-      margin: 0;
-    }
-
-    .empty-state {
-      padding: 40px 20px;
+    .empty {
+      padding: 28px;
+      border: 1px dashed #cccccc;
+      border-radius: 12px;
       color: var(--muted);
-      background: var(--white);
-      border: 1px dashed #d5d5d5;
-      border-radius: var(--radius);
+      background: #ffffff;
       text-align: center;
-      font-size: 13px;
-      line-height: 1.7;
     }
 
-    /* Calendar */
-
-    .calendar-wrap {
-      overflow: hidden;
-    }
-
-    .calendar-toolbar {
+    .calendar-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 16px;
-      border-bottom: 1px solid var(--line);
+      padding: 14px;
     }
-
-    .calendar-toolbar h3 {
-      margin: 0;
-      font-size: 17px;
-    }
-
-    .calendar-actions {
-      display: flex;
-      gap: 7px;
-    }
-
-    .calendar-actions button {
-      padding: 8px 11px;
-      color: var(--black);
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
     .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
     }
-
-    .weekday {
-      padding: 11px 7px;
-      color: var(--muted);
+    .calendar-cell {
+      min-height: 92px;
+      padding: 8px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+    }
+    .calendar-cell.header {
+      min-height: 0;
       background: var(--soft);
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      font-size: 10px;
-      font-weight: 800;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .calendar-day {
-      min-height: 118px;
-      padding: 9px;
-      background: var(--white);
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      cursor: pointer;
-    }
-
-    .calendar-day:hover {
-      background: #fcfcfc;
-    }
-
-    .calendar-day.muted {
-      color: #bbbbbb;
-      background: #fbfbfb;
-    }
-
-    .calendar-day.today {
-      box-shadow: inset 0 0 0 2px var(--black);
-    }
-
-    .calendar-day.selected {
-      background: var(--blue-soft);
-    }
-
-    .day-number {
-      margin-bottom: 7px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: bold;
+      text-align: center;
     }
+    .calendar-cell.muted { color: #aaaaaa; background: #fafafa; }
+    .calendar-cell.has-roster { box-shadow: inset 0 0 0 2px #187344; }
+    .calendar-cell button { padding: 0; border: 0; background: transparent; font-weight: bold; }
+    .calendar-event { display: block; margin-top: 8px; color: var(--green); font-size: 10px; }
 
-    .day-entry {
+    .chat-panel {
+      display: flex;
+      min-height: 360px;
+      height: min(65vh, 650px);
+      flex-direction: column;
+      padding: 0;
       overflow: hidden;
-      margin-bottom: 4px;
-      padding: 5px 6px;
-      color: var(--green);
-      background: var(--green-soft);
-      border-radius: 6px;
-      font-size: 9px;
-      font-weight: 800;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
-
-    .day-entry.more {
-      color: var(--muted);
-      background: var(--soft);
-    }
-
-    /* Team directory */
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .summary-card {
-      padding: 18px;
-    }
-
-    .summary-label {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .summary-value {
-      margin-top: 10px;
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    table {
-      width: 100%;
-      min-width: 650px;
-      border-collapse: collapse;
-    }
-
-    th,
-    td {
-      padding: 13px 15px;
+    .chat-notice {
+      padding: 10px 14px;
       border-bottom: 1px solid var(--line);
-      font-size: 12px;
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    th {
-      color: var(--muted);
-      background: var(--soft);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.45px;
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 8px;
-      color: var(--green);
-      background: var(--green-soft);
-      border-radius: 20px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .loader {
-      padding: 36px 20px;
-      color: var(--muted);
+      color: #666666;
+      background: #f5f5f4;
+      font-size: 11px;
       text-align: center;
-      font-size: 13px;
     }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      background: rgba(0, 0, 0, 0.42);
-    }
-
-    .modal {
-      width: min(480px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-      background: var(--white);
-      border-radius: 18px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-
-    .modal-head h3 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .modal-close {
-      width: 34px;
-      height: 34px;
-      color: var(--muted);
-      background: var(--soft);
-      border: 0;
-      border-radius: 9px;
-      font-size: 18px;
-    }
-
-    @media (max-width: 820px) {
-      .toolbar {
-        grid-template-columns: 1fr;
-      }
-
-      .toolbar-actions {
-        justify-content: flex-start;
-      }
-
-      .location-top {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .location-top .location-field {
-        grid-column: 1 / -1;
-      }
-
-      .remove-location {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-      }
-
-      .staff-row {
-        grid-template-columns: 1fr 34px;
-      }
-
-      .staff-row input {
-        grid-column: 1 / -1;
-        grid-row: 2;
-      }
-
-      .summary-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .calendar-day {
-        min-height: 90px;
-        padding: 6px;
-      }
-
-      .day-entry {
-        font-size: 8px;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .topbar {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-
-      .page {
-        padding-top: 20px;
-      }
-
-      input,
-      select,
-      .secondary-btn,
-      .primary-btn {
-        min-height: 46px;
-      }
-
-      .remove-location,
-      .remove-staff,
-      .password-toggle,
-      .calendar-actions button,
-      .add-staff-btn {
-        min-width: 44px;
-        min-height: 44px;
-      }
-
-      .password-toggle {
-        top: 2px;
-        right: 4px;
-        width: 42px;
-        height: 42px;
-      }
-    }
-
-    .welcome-card,
-    .roster-message-card {
-      padding: 18px;
-      margin-bottom: 16px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .welcome-card h2 {
-      margin: 0 0 7px;
-      font-size: 22px;
-      letter-spacing: -0.6px;
-    }
-
-    .welcome-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .roster-message-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .roster-message-head h3 {
-      margin: 0;
-      font-size: 15px;
-    }
-
-    .roster-editor {
-      margin-top: 18px;
-    }
-
-    .share-roster-editor {
-      margin: 0 0 22px;
-    }
-
-    .share-roster-editor > summary {
-      color: var(--white);
-      background: var(--black);
-      border-color: var(--black);
-    }
-
-    .share-roster-editor > summary:hover {
-      background: var(--dark);
-    }
-
-    .share-roster-editor[open] > summary {
-      margin-bottom: 12px;
-    }
-
-    .share-roster-editor .roster-message-card {
-      margin-bottom: 0;
-    }
-
-    .roster-editor > summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 48px;
-      padding: 13px 16px;
-      color: var(--black);
-      background: var(--white);
+    .chat-messages { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: 14px; overflow: auto; }
+    .chat-item {
+      max-width: min(78%, 560px);
+      padding: 10px 12px;
+      overflow-wrap: anywhere;
       border: 1px solid var(--line);
       border-radius: 12px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 800;
-      list-style: none;
+      background: #fafafa;
     }
+    .chat-item.mine { align-self: flex-end; border-color: #171717; color: #ffffff; background: #171717; }
+    .chat-author { margin-bottom: 5px; color: #666666; font-size: 10px; font-weight: bold; }
+    .chat-item.mine .chat-author, .chat-item.mine time { color: #cccccc; }
+    .chat-item p { margin: 0; font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
+    .chat-item time { display: block; margin-top: 5px; color: #888888; font-size: 9px; text-align: right; }
+    .chat-compose { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+    .chat-compose textarea { min-height: 44px; max-height: 110px; resize: vertical; }
+    .chat-compose button { align-self: flex-end; }
 
-    .roster-editor > summary::-webkit-details-marker {
-      display: none;
-    }
+    .team-table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: #ffffff; }
+    table { width: 100%; min-width: 500px; border-collapse: collapse; }
+    th, td { padding: 11px; border-bottom: 1px solid var(--line); font-size: 12px; text-align: left; }
+    th { color: #666666; background: var(--soft); font-size: 10px; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
 
-    .roster-editor[open] > summary {
-      margin-bottom: 16px;
-    }
-
-    .roster-message {
-      overflow-wrap: anywhere;
-      margin: 0;
-      padding: 13px;
-      color: var(--dark);
-      background: var(--soft);
-      border-radius: 10px;
-      font: inherit;
-      font-size: 13px;
-      line-height: 1.65;
-      white-space: pre-wrap;
-    }
-
-    .weekoff-card {
-      overflow: hidden;
-      margin-top: 18px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .weekoff-card h3 {
-      margin: 0;
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--line);
-      font-size: 16px;
-    }
-
-    .weekoff-table-wrap {
-      overflow-x: auto;
-    }
-
-    .weekoff-table {
-      width: 100%;
-      min-width: 850px;
-      border-collapse: collapse;
-    }
-
-    .weekoff-table th,
-    .weekoff-table td {
-      padding: 9px 11px;
-      border: 1px solid var(--line);
-      font-size: 11px;
-      text-align: center;
-    }
-
-    .weekoff-table th {
-      color: var(--muted);
-      background: var(--soft);
-      font-weight: 800;
-    }
-
-    .weekoff-table td:first-child,
-    .weekoff-table th:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 1;
-      min-width: 175px;
-      text-align: left;
-      background: var(--white);
-    }
-
-    .weekoff-table td:nth-child(2),
-    .weekoff-table th:nth-child(2) {
-      position: sticky;
-      left: 175px;
-      z-index: 1;
-      min-width: 105px;
-      background: var(--white);
-    }
-
-    .weekoff-table thead tr:first-child th {
-      background: var(--soft);
-    }
-
-    .weekoff-mark {
-      color: var(--green);
-      font-weight: 800;
-    }
-
-    .weekoff-note {
-      padding: 11px 15px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    @media (max-width: 620px) {
-      body {
-        padding-bottom: calc(74px + env(safe-area-inset-bottom));
-      }
-
-      .auth-screen {
-        padding: 16px;
-      }
-
-      .auth-card {
-        padding: 30px 22px;
-      }
-
-      .topbar {
-        padding: 13px;
-      }
-
-      .brand span {
-        display: none;
-      }
-
-      .user-pill {
-        display: none;
-      }
-
-      .page {
-        padding: 22px 13px 50px;
-      }
-
-      .hero {
-        display: block;
-      }
-
-      .date-chip {
-        display: inline-block;
-        margin-top: 12px;
-      }
-
-      .location-top {
-        grid-template-columns: 1fr;
-      }
-
-      .location-top .location-field {
-        grid-column: auto;
-      }
-
-      .save-bar {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .save-bar .primary-btn {
-        width: 100%;
-      }
-
-      .calendar-day {
-        min-height: 72px;
-      }
-
-      .day-entry {
-        padding: 3px 4px;
-      }
-
-      .calendar-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
+    @media (max-width: 650px) {
+      .topbar { padding: 10px 12px; }
+      .brand span, .pill { display: none; }
+      .page { padding: 18px 12px 80px; }
       .nav {
         position: fixed;
+        z-index: 10;
         right: 0;
         bottom: 0;
         left: 0;
-        z-index: 60;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
+        gap: 5px;
         margin: 0;
-        padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
-        background: rgba(255, 255, 255, 0.97);
+        padding: 8px 8px max(8px, env(safe-area-inset-bottom));
         border-top: 1px solid var(--line);
-        backdrop-filter: blur(16px);
+        background: #fffffff5;
       }
-
-      .nav button {
-        min-height: 44px;
-        padding: 8px 5px;
-        font-size: 11px;
-      }
-
-      .page {
-        padding: 18px 12px 20px;
-      }
-
-      .hero h2 {
-        font-size: 25px;
-      }
-
-      .toolbar,
-      .location-card,
-      .welcome-card,
-      .roster-message-card {
-        padding: 14px;
-      }
-
-      .toolbar-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .toolbar-actions button {
-        min-height: 46px;
-        padding: 8px;
-        font-size: 11px;
-      }
-
-      .locations-head {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .add-location-btn {
-        justify-content: center;
-        min-height: 46px;
-      }
-
-      .location-top {
-        padding-top: 34px;
-      }
-
-      .remove-location {
-        top: 10px;
-        right: 10px;
-      }
-
-      .staff-row {
-        grid-template-columns: minmax(0, 1fr) 44px;
-      }
-
-      .staff-row select,
-      .staff-row input {
-        min-height: 46px;
-        font-size: 13px;
-      }
-
-      .staff-row input {
-        grid-column: 1;
-        grid-row: 2;
-      }
-
-      .staff-row .remove-staff {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-      }
-
-      .save-bar {
-        position: sticky;
-        bottom: calc(76px + env(safe-area-inset-bottom));
-        padding: 11px;
-      }
-
-      .save-bar .primary-btn {
-        min-height: 48px;
-      }
-
-      .calendar-wrap {
-        overflow-x: auto;
-      }
-
-      .calendar-grid {
-        min-width: 560px;
-      }
-
-      .calendar-day {
-        min-height: 78px;
-      }
-
-      .roster-message-head {
-        align-items: flex-start;
-      }
-
-      .roster-message-head .secondary-btn {
-        min-height: 42px;
-        white-space: nowrap;
-      }
+      .nav button { padding: 10px 4px; font-size: 11px; }
+      .heading { display: block; }
+      .heading > .row { margin-top: 12px; }
+      .grid-two { grid-template-columns: 1fr; }
+      .panel { padding: 14px; }
+      .calendar-cell { min-height: 68px; padding: 5px; }
+      .calendar-event { font-size: 8px; }
+      .chat-item { max-width: 90%; }
+      .auth-card { padding: 26px 20px; }
     }
   </style>
 </head>
-
 <body>
-  <!-- LOGIN / REGISTRATION -->
-  <section id="authScreen" class="screen auth-screen">
+  <section id="authScreen" class="auth-screen">
     <div class="auth-card">
-      <div class="logo">MS</div>
+      <div class="logo" aria-hidden="true">MS</div>
       <h1>Majdur Sena Roster</h1>
-      <p class="subtitle">
-        yaha aao, apni location add karo, aur dekho aaram se roster
-      </p>
-
-      <div class="tabs">
-        <button type="button" class="tab active" data-auth-tab="login">Sign in</button>
-        <button type="button" class="tab" data-auth-tab="register">Register</button>
-      </div>
-
+      <p>Sign in to view and share the team roster.</p>
       <form id="loginForm">
         <label for="loginUsername">Username</label>
-        <input id="loginUsername" required autocomplete="username" placeholder="e.g. mohit.s" />
-
+        <input id="loginUsername" required autocomplete="username" placeholder="Your username">
         <label for="loginPassword">Password</label>
-        <div class="password-box">
-          <input
-            id="loginPassword"
-            type="password"
-            required
-            inputmode="numeric"
-            pattern="[0-9]{1,5}"
-            minlength="1"
-            maxlength="5"
-            autocomplete="current-password"
-            placeholder="Up to 5 digits"
-          />
-          <button type="button" class="password-toggle" data-password-target="loginPassword" aria-label="Show password">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-
-        <button class="primary-btn" type="submit">Sign in</button>
+        <input id="loginPassword" required type="password" autocomplete="current-password" placeholder="Password">
+        <button class="primary" type="submit">Sign in</button>
       </form>
-
-      <form id="registerForm" class="hidden">
-        <label for="registerUsername">Username</label>
-        <input id="registerUsername" required placeholder="Choose a username" />
-
-        <label for="registerName">Full name</label>
-        <input id="registerName" required placeholder="Your name" />
-
-        <label for="registerPhone">Phone</label>
-        <input id="registerPhone" inputmode="tel" placeholder="Optional" />
-
-        <label for="registerPassword">Password</label>
-        <div class="password-box">
-          <input
-            id="registerPassword"
-            type="password"
-            required
-            inputmode="numeric"
-            pattern="[0-9]{1,5}"
-            minlength="1"
-            maxlength="5"
-            placeholder="Up to 5 digits"
-          />
-          <button type="button" class="password-toggle" data-password-target="registerPassword" aria-label="Show password">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-
-        <button class="primary-btn" type="submit">Create account</button>
-      </form>
-
-      <div id="authMessage" class="message"></div>
+      <div id="authStatus" class="status" role="status"></div>
     </div>
   </section>
 
-  <!-- APPLICATION -->
-  <section id="appScreen" class="screen hidden">
+  <section id="appScreen" class="hidden">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">MS</div>
-        <span>Majdur Sena Daily Roster</span>
+        <div class="brand-mark" aria-hidden="true">MS</div>
+        <span>Majdur Sena Roster</span>
       </div>
-
       <div class="user-area">
-        <span id="userPill" class="user-pill"></span>
-        <button id="logoutButton" type="button" class="secondary-btn">Log out</button>
+        <span id="userPill" class="pill"></span>
+        <button id="logoutButton" class="secondary" type="button">Log out</button>
       </div>
     </header>
 
     <main class="page">
-      <nav class="nav">
-        <button type="button" class="active" data-section="dailySection">Daily Team Roster</button>
-        <button type="button" data-section="calendarSection">My Calendar</button>
-        <button type="button" data-section="teamSection">Team Sheet</button>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-section="homeSection" type="button">Home</button>
+        <button data-section="shareSection" type="button">Share roster</button>
+        <button data-section="rostersSection" type="button">All rosters</button>
+        <button data-section="calendarSection" type="button">Calendar</button>
+        <button data-section="chatSection" type="button">Chat</button>
+        <button data-section="teamSection" type="button">Team</button>
       </nav>
 
-      <!-- DAILY TEAM ROSTER -->
-      <section id="dailySection" class="section active">
-        <details class="roster-editor share-roster-editor" open>
-          <summary>Paste / share a roster</summary>
-          <div class="roster-message-card">
-            <label for="pastedRosterDate">Roster date</label>
-            <input id="pastedRosterDate" type="date" />
-            <label for="rosterSentBy">Roster sent by</label>
-            <select id="rosterSentBy">
-              <option value="">Select team member</option>
-            </select>
-            <label for="pastedRosterText">Paste the WhatsApp roster</label>
-            <textarea id="pastedRosterText" rows="7" maxlength="15000" placeholder="Paste the roster message here"></textarea>
-            <button id="publishRosterButton" type="button" class="primary-btn">Share roster with team</button>
-            <div id="shareRosterStatus" class="message"></div>
+      <section id="homeSection" class="section active">
+        <div class="heading">
+          <div>
+            <h2>Team roster</h2>
+            <p>View shared daily rosters, post a roster, and talk with the team.</p>
           </div>
-        </details>
-
-        <div class="roster-message-card">
-          <div class="roster-message-head">
-            <h3>Daily team roster</h3>
-            <button id="copyRosterMessageButton" type="button" class="secondary-btn">Copy roster</button>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <button class="primary" data-goto="shareSection" type="button">Paste a roster</button>
+            <button class="secondary" data-goto="rostersSection" type="button">Browse shared rosters</button>
+            <button class="secondary" data-goto="chatSection" type="button">Open team chat</button>
           </div>
-          <label for="homeRosterDate">Choose a date</label>
-          <select id="homeRosterDate"></select>
-          <p id="homeRosterSender" class="day-note"></p>
-          <pre id="homeRosterMessage" class="roster-message">Loading rosters…</pre>
-          <div id="homeRosterStatus" class="message"></div>
         </div>
-
-        <div class="weekoff-card">
-          <h3 id="dailyWeekoffTitle">Team weekly offs</h3>
-          <div id="dailyWeekoffTable" class="weekoff-table-wrap"></div>
-          <p class="weekoff-note">Weekly offs are a random preview saved in this browser for each week; they are not shared with other users.</p>
-        </div>
+        <h3>Latest shared rosters</h3>
+        <div id="homeRosters" class="card-list"><div class="empty">Loading rosters…</div></div>
       </section>
 
-      <!-- MONTHLY CALENDAR -->
-      <section id="calendarSection" class="section">
-        <div class="hero">
+      <section id="shareSection" class="section">
+        <div class="heading">
           <div>
-            <h2>Monthly calendar</h2>
-            <p>Open a date to view that day's shared team roster.</p>
+            <h2>Share a roster</h2>
+            <p>Paste the original roster message. A clear date is detected when possible; check it before sharing.</p>
           </div>
         </div>
+        <form id="shareForm" class="panel">
+          <div class="grid-two">
+            <div>
+              <label for="rosterDate">Roster date</label>
+              <input id="rosterDate" type="date" required>
+            </div>
+            <div>
+              <label for="supervisorName">Supervisor (optional)</label>
+              <input id="supervisorName" maxlength="120" placeholder="Supervisor name">
+            </div>
+          </div>
+          <label for="rosterMessage">Roster message</label>
+          <textarea id="rosterMessage" rows="9" maxlength="15000" required placeholder="Paste the roster message here"></textarea>
+          <p id="dateHint" class="muted" style="margin-top: 8px">If a clear date is found in the pasted message, it will fill the roster date.</p>
+          <div class="row" style="margin-top: 14px">
+            <button id="shareButton" class="primary" type="submit">Share with team</button>
+            <span id="shareStatus" class="status" role="status"></span>
+          </div>
+        </form>
+      </section>
 
-        <div class="calendar-wrap">
-          <div class="calendar-toolbar">
-            <h3 id="calendarTitle"></h3>
-            <div class="calendar-actions">
-              <button id="previousMonthButton" type="button">←</button>
-              <button id="currentMonthButton" type="button">Today</button>
-              <button id="nextMonthButton" type="button">→</button>
+      <section id="rostersSection" class="section">
+        <div class="heading">
+          <div>
+            <h2>Shared roster messages</h2>
+            <p>Original pasted messages, shown with an anonymous label and timestamp.</p>
+          </div>
+          <div class="row">
+            <button id="downloadButton" class="secondary" type="button">Download Excel-friendly CSV</button>
+            <button id="refreshRosters" class="secondary" type="button">Refresh</button>
+          </div>
+        </div>
+        <div id="allRosters" class="card-list"><div class="empty">Loading rosters…</div></div>
+      </section>
+
+      <section id="calendarSection" class="section">
+        <div class="heading">
+          <div>
+            <h2>Roster calendar</h2>
+            <p>Select a marked day to view its shared roster.</p>
+          </div>
+        </div>
+        <div class="panel" style="padding: 0; overflow: hidden">
+          <div class="calendar-top">
+            <button id="previousMonth" class="secondary" type="button" aria-label="Previous month">←</button>
+            <strong id="calendarTitle"></strong>
+            <div class="row">
+              <button id="todayMonth" class="secondary" type="button">Today</button>
+              <button id="nextMonth" class="secondary" type="button" aria-label="Next month">→</button>
             </div>
           </div>
           <div id="calendarGrid" class="calendar-grid"></div>
         </div>
       </section>
 
-      <!-- TEAM SHEET -->
-      <section id="teamSection" class="section">
-        <div class="hero">
+      <section id="chatSection" class="section">
+        <div class="heading">
           <div>
-            <h2>Team sheet</h2>
-            <p>Names, assigned weekly offs, weekdays, and dates in a spreadsheet-style view.</p>
+            <h2>Team chat</h2>
+            <p>Chat names are anonymous to regular users.</p>
           </div>
-          <button id="refreshTeamButton" type="button" class="secondary-btn">Refresh</button>
+          <button id="refreshChat" class="secondary" type="button">Refresh</button>
         </div>
+        <div class="panel chat-panel">
+          <div class="chat-notice">Messages are linked to a private device record for administration. Regular team members see anonymous labels; the admin can see usernames.</div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite"><div class="empty">Loading messages…</div></div>
+          <form id="chatForm" class="chat-compose">
+            <textarea id="chatInput" maxlength="2000" rows="2" required placeholder="Write a message…" aria-label="Chat message"></textarea>
+            <button class="primary" type="submit">Send</button>
+          </form>
+        </div>
+        <p id="chatStatus" class="status" role="status"></p>
+      </section>
 
-        <div id="teamTable" class="table-wrap">
-          <div class="loader">Loading team sheet…</div>
+      <section id="teamSection" class="section">
+        <div class="heading">
+          <div>
+            <h2>Team</h2>
+            <p>Active team members.</p>
+          </div>
+          <button id="refreshTeam" class="secondary" type="button">Refresh</button>
         </div>
-        <p class="weekoff-note">Weekly offs are a random preview saved in this browser for each week; they are not shared with other users.</p>
+        <div id="teamTable" class="team-table-wrap"><div class="empty">Loading team…</div></div>
       </section>
     </main>
   </section>
 
   <script>
-    /*
-      The Code.gs version supplied next should support these actions:
-
-      login
-      register
-      getBootstrap
-      saveLocation
-      getDailyRoster
-      copyPreviousLocations
-      saveDailyRoster
-      getMonthlyRoster
-      getHomeRosters
-      saveSharedRoster
-
-      The portal uses JSONP so it can be hosted as a normal HTML page while
-      Google Apps Script remains the backend.
-    */
-
     const API_URL = "https://script.google.com/macros/s/AKfycbwUYCN4HsWQ13AfswZHTxPCGPrM1RBLu-PiRIVuLyhWCL8V8MaN-vG55sQB-4gqLgDXWg/exec";
-
-    const state = {
-      user: null,
-      passwordHash: "",
-      staff: [],
-      savedLocations: [],
-      rosterDate: "",
-      locations: [],
-      supervisor: "",
-      calendarMonth: "",
-      monthlyRows: [],
-      homeRosters: [],
-      weekoffWeek: "",
-      weekoffRows: [],
-      supervisors: [
-        "Khushal", "Mohan", "Mohit Sharma", "Mohit Shrimali", "Nitendra", "Jitendra",
-        "Pradyumn", "Sakshi", "Manasvi", "Sonal", "Kajal", "Tanisha", "Krishna",
-        "Urvashi", "Neha", "Devshree", "Bhavika", "Neeraj", "Nishant", "Ankit",
-        "Laxman", "Sanjay", "Jainil", "Hemendra", "Yashvardhan", "Dinesh", "Bharat",
-        "Prahlad", "Ghanshyam Lohar", "Ghanshyam Dholi", "Kishan", "Dishant", "Jamna Das",
-        "Himmat", "Shubham Bind", "Shubham Talesara", "Narendra", "Vipul", "Khushali Paliwal"
-      ],
-      isDirty: false,
-      loading: false
-    };
-
+    const state = { user: null, password: "", rosters: [], team: [], month: "" };
     const $ = id => document.getElementById(id);
 
-    document.addEventListener("DOMContentLoaded", initialise);
+    document.addEventListener("DOMContentLoaded", init);
 
-    function initialise() {
-      bindEvents();
+    function init() {
+      const today = new Date();
+      $("rosterDate").value = localDateKey(today);
+      state.month = localDateKey(today).slice(0, 7);
 
-      const today = localDateKey(new Date());
-      state.rosterDate = today;
-      state.calendarMonth = today.slice(0, 7);
+      document.querySelectorAll("[data-section]").forEach(button => {
+        button.addEventListener("click", () => openSection(button.dataset.section));
+      });
+      document.querySelectorAll("[data-goto]").forEach(button => {
+        button.addEventListener("click", () => openSection(button.dataset.goto));
+      });
 
-      $("pastedRosterDate").value = today;
+      $("loginForm").addEventListener("submit", login);
+      $("logoutButton").addEventListener("click", logout);
+      $("shareForm").addEventListener("submit", shareRoster);
+      $("rosterMessage").addEventListener("input", detectDate);
+      $("refreshRosters").addEventListener("click", loadRosters);
+      $("downloadButton").addEventListener("click", downloadRosters);
+      $("previousMonth").addEventListener("click", () => shiftMonth(-1));
+      $("nextMonth").addEventListener("click", () => shiftMonth(1));
+      $("todayMonth").addEventListener("click", () => {
+        state.month = localDateKey(new Date()).slice(0, 7);
+        renderCalendar();
+      });
+      $("chatForm").addEventListener("submit", sendChat);
+      $("refreshChat").addEventListener("click", loadChat);
+      $("refreshTeam").addEventListener("click", loadTeam);
 
       const savedUser = sessionStorage.getItem("msUser");
       const savedPassword = sessionStorage.getItem("msPassword");
-
       if (savedUser && savedPassword) {
         try {
           state.user = JSON.parse(savedUser);
-          state.passwordHash = savedPassword;
-          startApp();
-        } catch (error) {
+          state.password = savedPassword;
+          showApp();
+        } catch (_) {
           sessionStorage.clear();
         }
       }
     }
 
-    function bindEvents() {
-      document.querySelectorAll("[data-auth-tab]").forEach(button => {
-        button.addEventListener("click", () => showAuthTab(button.dataset.authTab));
-      });
-
-      document.querySelectorAll("[data-password-target]").forEach(button => {
-        button.addEventListener("click", () => togglePassword(button.dataset.passwordTarget, button));
-      });
-
-      document.querySelectorAll("[data-section]").forEach(button => {
-        button.addEventListener("click", () => openSection(button.dataset.section, button));
-      });
-
-      $("loginForm").addEventListener("submit", handleLogin);
-      $("registerForm").addEventListener("submit", handleRegister);
-      $("logoutButton").addEventListener("click", logout);
-
-      $("copyRosterMessageButton").addEventListener("click", copyRosterMessage);
-      $("publishRosterButton").addEventListener("click", publishPastedRoster);
-      $("homeRosterDate").addEventListener("change", () => {
-        state.rosterDate = $("homeRosterDate").value || localDateKey(new Date());
-        renderSelectedHomeRoster();
-        renderWeekoffTables();
-      });
-      $("refreshTeamButton").addEventListener("click", loadBootstrap);
-
-      $("previousMonthButton").addEventListener("click", () => changeCalendarMonth(-1));
-      $("nextMonthButton").addEventListener("click", () => changeCalendarMonth(1));
-      $("currentMonthButton").addEventListener("click", () => {
-        state.calendarMonth = localDateKey(new Date()).slice(0, 7);
-        loadMonthlyRoster();
-      });
-
-      window.addEventListener("beforeunload", event => {
-        if (!state.isDirty) return;
-        event.preventDefault();
-        event.returnValue = "";
-      });
-    }
-
-    function showAuthTab(tab) {
-      $("loginForm").classList.toggle("hidden", tab !== "login");
-      $("registerForm").classList.toggle("hidden", tab !== "register");
-
-      document.querySelectorAll("[data-auth-tab]").forEach(button => {
-        button.classList.toggle("active", button.dataset.authTab === tab);
-      });
-
-      showMessage("authMessage", "", "");
-    }
-
-    function togglePassword(id, button) {
-      const input = $(id);
-      const showing = input.type === "text";
-      input.type = showing ? "password" : "text";
-      button.setAttribute("aria-label", showing ? "Show password" : "Hide password");
-      button.innerHTML = showing
-        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
-        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.4 3.8-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
-    }
-
-    function handleSupervisorSelection() {
-      const select = $("rosterSupervisor");
-      if (select.value === "__add_supervisor__") {
-        const name = titleCaseName(prompt("Enter the new name:"));
-        if (name) {
-          state.supervisor = name;
-          state.supervisors = [...new Set([...state.supervisors, name])]
-            .sort((a, b) => a.localeCompare(b));
-          renderSupervisorOptions();
-          markDirty();
-          renderRosterMessage();
-        } else {
-          select.value = state.supervisor;
-        }
-        return;
-      }
-
-      state.supervisor = select.value;
-      markDirty();
-      renderRosterMessage();
-    }
-
-    function renderSupervisorOptions() {
-      const select = $("rosterSupervisor");
-      const names = [...new Set(state.supervisors.map(titleCaseName).filter(Boolean))];
-      if (state.supervisor && !names.includes(state.supervisor)) names.push(state.supervisor);
-      names.sort((a, b) => a.localeCompare(b));
-
-      select.innerHTML = '<option value="">Select roster preparer</option>' +
-        names.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("") +
-        '<option value="__add_supervisor__">＋ Add new name</option>';
-      select.value = state.supervisor;
-    }
-
-    async function handleLogin(event) {
+    async function login(event) {
       event.preventDefault();
-
+      setStatus("authStatus", "Signing in…");
       const username = $("loginUsername").value.trim().toLowerCase();
-      const password = $("loginPassword").value.trim();
-
-      if (!validatePassword(password)) {
-        showMessage("authMessage", "Password must contain 1 to 5 digits.", "error");
-        return;
-      }
-
-      showMessage("authMessage", "Signing in…", "info");
+      const password = await sha256($("loginPassword").value.trim());
 
       try {
-        const passwordHash = await sha256(password);
-        const result = await api("login", { username, password: passwordHash });
-
+        const result = await api("login", { username, password });
         state.user = result.user;
-        state.passwordHash = passwordHash;
-
+        state.password = password;
         sessionStorage.setItem("msUser", JSON.stringify(state.user));
-        sessionStorage.setItem("msPassword", state.passwordHash);
-
-        showMessage("authMessage", "", "");
-        await startApp();
+        sessionStorage.setItem("msPassword", state.password);
+        showApp();
       } catch (error) {
-        showMessage("authMessage", error.message, "error");
+        setStatus("authStatus", error.message, "error");
       }
     }
 
-    async function handleRegister(event) {
-      event.preventDefault();
-
-      const username = $("registerUsername").value.trim().toLowerCase();
-      const name = titleCaseName($("registerName").value);
-      const phone = $("registerPhone").value.trim();
-      const password = $("registerPassword").value.trim();
-
-      if (!validatePassword(password)) {
-        showMessage("authMessage", "Password must contain 1 to 5 digits.", "error");
-        return;
-      }
-
-      showMessage("authMessage", "Creating account…", "info");
-
-      try {
-        const result = await api("register", {
-          username,
-          name,
-          phone,
-          password: await sha256(password)
-        });
-
-        showMessage("authMessage", result.message || "Account created.", "success");
-        event.target.reset();
-      } catch (error) {
-        showMessage("authMessage", error.message, "error");
-      }
-    }
-
-    async function startApp() {
+    function showApp() {
       $("authScreen").classList.add("hidden");
       $("appScreen").classList.remove("hidden");
-      $("userPill").textContent = titleCaseName(state.user.name || state.user.username);
-
-      await Promise.all([loadBootstrap(), loadHomeRosters()]);
-      renderWeekoffTables();
+      $("userPill").textContent = state.user.name || state.user.username;
+      loadRosters();
+      loadTeam();
+      loadChat();
     }
 
     function logout() {
-      if (state.isDirty && !confirm("You have unsaved roster changes. Log out anyway?")) return;
       sessionStorage.clear();
       location.reload();
     }
 
-    async function loadBootstrap() {
-      try {
-        const result = await api("getBootstrap", authParams());
-
-        state.staff = (Array.isArray(result.staff) ? result.staff : [])
-          .map(member => ({ ...member, name: titleCaseName(member.name) }))
-          .sort((a, b) => a.name.localeCompare(b.name));
-        state.savedLocations = Array.isArray(result.locations) ? result.locations : [];
-        renderTeamTable();
-        renderRosterSenderOptions();
-        renderWeekoffTables();
-      } catch (error) {
-        showMessage("homeRosterStatus", error.message, "error");
-      }
-    }
-
-    function renderRosterSenderOptions() {
-      const select = $("rosterSentBy");
-      const previous = select.value;
-      select.innerHTML = '<option value="">Select team member</option>' +
-        state.staff.map(member =>
-          `<option value="${escapeHtml(member.username)}">${escapeHtml(member.name)}</option>`
-        ).join("");
-      select.value = state.staff.some(member => member.username === previous)
-        ? previous
-        : state.user?.username || "";
-    }
-
-    async function loadHomeRosters() {
-      try {
-        const result = await api("getHomeRosters", authParams());
-        const today = localDateKey(new Date());
-        state.homeRosters = Array.isArray(result.rosters) ? result.rosters : [];
-        state.homeRosters.sort((a, b) => {
-          const rank = date => date > today ? 0 : date === today ? 1 : 2;
-          const rankDifference = rank(a.date) - rank(b.date);
-          if (rankDifference) return rankDifference;
-          return rank(a.date) === 2
-            ? b.date.localeCompare(a.date)
-            : a.date.localeCompare(b.date);
-        });
-        renderHomeRosterOptions();
-      } catch (error) {
-        $("homeRosterMessage").textContent = error.message;
-      }
-    }
-
-    function renderHomeRosterOptions() {
-      const select = $("homeRosterDate");
-      if (!state.homeRosters.length) {
-        select.innerHTML = '<option value="">No rosters available</option>';
-        state.rosterDate = localDateKey(new Date());
-        renderSelectedHomeRoster();
-        return;
-      }
-
-      const previousDate = select.value;
-      select.innerHTML = state.homeRosters.map(roster =>
-        `<option value="${escapeHtml(roster.date)}">${escapeHtml(formatLongDate(roster.date))}</option>`
-      ).join("");
-      select.value = state.homeRosters.some(roster => roster.date === previousDate)
-        ? previousDate
-        : state.homeRosters[0].date;
-      state.rosterDate = select.value;
-      renderSelectedHomeRoster();
-    }
-
-    function renderSelectedHomeRoster() {
-      const selectedDate = $("homeRosterDate").value;
-      const roster = state.homeRosters.find(item => item.date === selectedDate);
-      $("homeRosterMessage").textContent = roster?.message ||
-        (selectedDate
-          ? `No roster has been shared for ${formatLongDate(selectedDate)} yet. Use “Paste / share a roster” above to add it for the team.`
-          : "No rosters have been shared yet. Use “Paste / share a roster” above to add one for the team.");
-      $("homeRosterSender").textContent = roster?.sentBy
-        ? `Roster sent by: ${roster.sentBy}`
-        : "";
-      $("copyRosterMessageButton").disabled = !roster?.message;
-    }
-
-    async function publishPastedRoster() {
-      const date = $("pastedRosterDate").value;
-      const sentBy = $("rosterSentBy").value;
-      const message = $("pastedRosterText").value.trim();
-
-      if (!date || !sentBy || !message) {
-        showMessage("shareRosterStatus", "Choose a date and sender, then paste the roster message.", "error");
-        return;
-      }
-
-      const button = $("publishRosterButton");
-      button.disabled = true;
-      showMessage("shareRosterStatus", "Sharing roster…", "info");
-
-      try {
-        const result = await api("saveSharedRoster", {
-          ...authParams(),
-          date,
-          sentBy,
-          message
-        });
-        $("pastedRosterText").value = "";
-        showMessage("shareRosterStatus", result.message || "Roster shared with the team.", "success");
-        await loadHomeRosters();
-        $("homeRosterDate").value = date;
-        state.rosterDate = date;
-        renderSelectedHomeRoster();
-        renderWeekoffTables();
-      } catch (error) {
-        showMessage("shareRosterStatus", error.message, "error");
-      } finally {
-        button.disabled = false;
-      }
-    }
-
-    async function loadDailyRoster() {
-      setLoading(true);
-      showDailyStatus("Loading daily roster…", "info");
-
-      try {
-        const result = await api("getDailyRoster", {
-          ...authParams(),
-          date: state.rosterDate
-        });
-
-        state.locations = normaliseLocations(result.locations || []);
-        state.supervisor = titleCaseName(result.supervisor || "");
-        state.isDirty = false;
-
-        renderSupervisorOptions();
-        renderLocations();
-        updateDayNote(result);
-        updateSummary();
-        showDailyStatus("", "");
-      } catch (error) {
-        state.locations = [];
-        renderLocations();
-        showDailyStatus(error.message, "error");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    function updateDayNote(result) {
-      const totalLocations = state.locations.length;
-      const totalStaff = countAssignedStaff();
-
-      if (result.restoredFromDate) {
-        $("dayNote").innerHTML =
-          `<strong>${formatLongDate(state.rosterDate)}</strong><br>` +
-          `Locations restored from ${formatShortDate(result.restoredFromDate)}. ` +
-          `${totalLocations} locations, ${totalStaff} staff assigned.`;
-      } else if (result.exists) {
-        $("dayNote").innerHTML =
-          `<strong>${formatLongDate(state.rosterDate)}</strong><br>` +
-          `${totalLocations} locations, ${totalStaff} staff assigned.`;
-      } else {
-        $("dayNote").innerHTML =
-          `<strong>${formatLongDate(state.rosterDate)}</strong><br>` +
-          `No roster has been saved for this date.`;
-      }
-    }
-
-    function renderRosterMessage() {
-      const dateText = formatLongDate(state.rosterDate);
-      const lines = [`Majdur Sena Daily Roster — ${dateText}`];
-      if (state.supervisor) lines.push(`Created by: ${titleCaseName(state.supervisor)}`);
-
-      if (!state.locations.length) {
-        lines.push("No locations or assignments have been added yet.");
-      } else {
-        state.locations.forEach(location => {
-          const heading = [titleCaseName(location.locationName), normaliseText(location.shift)]
-            .filter(Boolean).join(" — ");
-          lines.push("", heading || "Location");
-          if (location.remarks) lines.push(`Note: ${location.remarks}`);
-          const assigned = location.staff.filter(entry => entry.username);
-          if (!assigned.length) lines.push("Staff: Not assigned yet");
-          assigned.forEach(entry => {
-            const name = titleCaseName(entry.name || getStaffName(entry.username));
-            lines.push(`• ${name}${entry.duty ? ` — ${entry.duty}` : ""}`);
-          });
-        });
-      }
-      $("rosterMessage").textContent = lines.join("\n");
-
-      const firstName = titleCaseName(state.user?.name || state.user?.username || "there").split(" ")[0];
-      const mine = state.locations.find(location =>
-        location.staff.some(entry => entry.username === state.user?.username)
-      );
-      const greetings = [
-        "Hope you're having a good day.",
-        "Wishing you a smooth and positive shift today.",
-        "Hope you're in a great mood and ready for a good day.",
-        "Have a safe, calm, and successful shift!"
-      ];
-      let message = mine
-        ? `You're at ${titleCaseName(mine.locationName) || "your assigned location"}${mine.shift ? ` in the ${mine.shift} shift` : ""}.`
-        : "Your assignment is not listed in today's roster yet.";
-
-      if (mine) {
-        const reliever = mine.staff.find(entry =>
-          entry.username !== state.user?.username && /reliev/i.test(entry.duty || "")
-        );
-        message += reliever
-          ? ` Your reliever is ${titleCaseName(reliever.name || getStaffName(reliever.username))}.`
-          : " Your reliever hasn't been specified in the roster.";
-      }
-      message += ` ${greetings[Math.floor(Math.random() * greetings.length)]}`;
-      $("welcomeTitle").textContent = `Hi ${firstName}!`;
-      $("welcomeMessage").textContent = message;
-    }
-
-    async function copyRosterMessage() {
-      const text = $("homeRosterMessage").textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-        showMessage("homeRosterStatus", "Roster copied.", "success");
-      } catch (error) {
-        const temporary = document.createElement("textarea");
-        temporary.value = text;
-        temporary.style.position = "fixed";
-        temporary.style.opacity = "0";
-        document.body.appendChild(temporary);
-        temporary.select();
-        const copied = document.execCommand("copy");
-        temporary.remove();
-        showMessage("homeRosterStatus", copied ? "Roster copied." : "Could not copy the roster message.", copied ? "success" : "error");
-      }
-    }
-
-    async function copyPreviousLocations() {
-      if (state.isDirty && !confirm("Replace the current unsaved locations with the previous day's locations?")) {
-        return;
-      }
-
-      setLoading(true);
-      showDailyStatus("Restoring the most recently used locations…", "info");
-
-      try {
-        const result = await api("copyPreviousLocations", {
-          ...authParams(),
-          date: state.rosterDate
-        });
-
-        state.locations = normaliseLocations(result.locations || []);
-        state.isDirty = true;
-
-        renderLocations();
-        updateSummary();
-
-        const sourceText = result.sourceDate
-          ? `Locations restored from ${formatShortDate(result.sourceDate)}.`
-          : "No earlier roster was found.";
-
-        showDailyStatus(sourceText, result.sourceDate ? "success" : "info");
-      } catch (error) {
-        showDailyStatus(error.message, "error");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    function clearStaffAssignments() {
-      if (!state.locations.length) return;
-      if (!confirm("Clear all staff assignments for this date? Locations will remain.")) return;
-
-      state.locations = state.locations.map(location => ({
-        ...location,
-        staff: [{ username: "", name: "", duty: "" }]
-      }));
-
-      markDirty();
-      renderLocations();
-      updateSummary();
-    }
-
-    function addLocation() {
-      $("rosterEditor").open = true;
-      state.locations.push({
-        id: createId(),
-        locationName: "",
-        shift: "",
-        remarks: "",
-        staff: [{ username: "", name: "", duty: "" }]
-      });
-
-      markDirty();
-      renderLocations();
-      updateSummary();
-      const lastLocation = $("locationsList").lastElementChild;
-      lastLocation?.querySelector("select")?.focus();
-    }
-
-    function removeLocation(locationId) {
-      const location = state.locations.find(item => item.id === locationId);
-      if (!location) return;
-
-      if (!confirm(`Remove ${location.locationName || "this location"} from the roster?`)) return;
-
-      state.locations = state.locations.filter(item => item.id !== locationId);
-      markDirty();
-      renderLocations();
-      updateSummary();
-    }
-
-    function addStaffRow(locationId) {
-      const location = state.locations.find(item => item.id === locationId);
-      if (!location) return;
-
-      location.staff.push({ username: "", name: "", duty: "" });
-      markDirty();
-      renderLocations();
-    }
-
-    function removeStaffRow(locationId, staffIndex) {
-      const location = state.locations.find(item => item.id === locationId);
-      if (!location) return;
-
-      location.staff.splice(staffIndex, 1);
-
-      if (!location.staff.length) {
-        location.staff.push({ username: "", name: "", duty: "" });
-      }
-
-      markDirty();
-      renderLocations();
-      updateSummary();
-    }
-
-    function updateLocation(locationId, field, value) {
-      const location = state.locations.find(item => item.id === locationId);
-      if (!location) return;
-
-      location[field] = value;
-      markDirty();
-      renderRosterMessage();
-    }
-
-    function updateShiftTime(locationId) {
-      const card = [...document.querySelectorAll("[data-location-id]")]
-        .find(item => item.dataset.locationId === locationId);
-      const inputs = card?.querySelectorAll('.shift-time-inputs input');
-      const location = state.locations.find(item => item.id === locationId);
-      if (!location || !inputs || inputs.length !== 2) return;
-
-      const start = inputs[0].value;
-      const end = inputs[1].value;
-      location.shift = start && end ? `${start}–${end}` : "";
-      markDirty();
-      renderRosterMessage();
-    }
-
-    function parseShiftTimes(value) {
-      const matches = [...String(value || "").matchAll(/(\d{1,2}):(\d{2})\s*(AM|PM)?/gi)];
-      const toTimeValue = match => {
-        let hours = Number(match[1]);
-        const minutes = Number(match[2]);
-        const meridiem = (match[3] || "").toUpperCase();
-        if (minutes > 59 || hours > 24 || (meridiem && (hours < 1 || hours > 12))) return "";
-        if (meridiem) hours = (hours % 12) + (meridiem === "PM" ? 12 : 0);
-        if (hours > 23) return "";
-        return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
-      };
-
-      return {
-        start: matches[0] ? toTimeValue(matches[0]) : "",
-        end: matches[1] ? toTimeValue(matches[1]) : ""
-      };
-    }
-
-    function updateStaff(locationId, staffIndex, field, value) {
-      const location = state.locations.find(item => item.id === locationId);
-      if (!location || !location.staff[staffIndex]) return;
-
-      if (field === "username") {
-        const selected = state.staff.find(member => member.username === value);
-        location.staff[staffIndex].username = value;
-        location.staff[staffIndex].name = selected ? selected.name : "";
-      } else {
-        location.staff[staffIndex][field] = value;
-      }
-
-      markDirty();
-      updateSummary();
-      renderRosterMessage();
-    }
-
-    function renderLocationOptions(currentName) {
-      const names = [...new Set(state.savedLocations.map(locationNameFromItem).filter(Boolean))]
-        .sort((a, b) => a.localeCompare(b));
-      if (currentName && !names.some(name => name.toLowerCase() === currentName.toLowerCase())) {
-        names.push(currentName);
-      }
-
-      return `<option value="" ${currentName ? "" : "selected"} disabled>Select a location</option>` +
-        names.map(name =>
-          `<option value="${escapeHtml(name)}" ${name === currentName ? "selected" : ""}>${escapeHtml(name)}</option>`
-        ).join("") + '<option value="__add_location__">＋ Create new location…</option>';
-    }
-
-    function handleLocationSelection(locationId, select) {
-      if (select.value === "__add_location__") {
-        const previousName = state.locations.find(item => item.id === locationId)?.locationName || "";
-        const cleanName = titleCaseName(prompt("Enter the new location name:"));
-
-        if (!cleanName) {
-          select.value = previousName;
-          return;
-        }
-
-        const duplicate = state.locations.some(item =>
-          item.id !== locationId && item.locationName.toLowerCase() === cleanName.toLowerCase()
-        );
-        if (duplicate) {
-          alert("This location is already added to this roster.");
-          select.value = previousName;
-          return;
-        }
-
-        updateLocation(locationId, "locationName", cleanName);
-        if (!state.savedLocations.some(item => locationNameFromItem(item).toLowerCase() === cleanName.toLowerCase())) {
-          state.savedLocations.push({ locationName: cleanName });
-          saveLocationToSheet(cleanName);
-        }
-        renderLocations();
-        renderRosterMessage();
-        return;
-      }
-
-      updateLocation(locationId, "locationName", select.value);
-      renderRosterMessage();
-    }
-
-    async function saveLocationToSheet(name) {
-      try {
-        await api("saveLocation", { ...authParams(), locationName: name });
-        showDailyStatus(`${name} added to saved locations.`, "success");
-      } catch (error) {
-        showDailyStatus(`Could not save ${name}: ${error.message}`, "error");
-      }
-    }
-
-    function renderLocations() {
-      const container = $("locationsList");
-
-      if (!state.locations.length) {
-        container.innerHTML = "";
-        $("emptyLocations").classList.remove("hidden");
-        renderRosterMessage();
-        return;
-      }
-
-      $("emptyLocations").classList.add("hidden");
-
-      container.innerHTML = state.locations.map((location, locationIndex) => `
-        <article class="location-card" data-location-id="${escapeHtml(location.id)}">
-          <div class="location-top">
-            <div class="field location-field">
-              <label>Location ${locationIndex + 1}</label>
-              <select onchange="handleLocationSelection('${escapeJs(location.id)}', this)">
-                ${renderLocationOptions(location.locationName)}
-              </select>
-            </div>
-
-                        <div class="field shift-field">
-              <label>Shift time</label>
-              <div class="shift-time-inputs">
-                <input
-                  type="time"
-                  aria-label="Shift start time"
-                  value="${escapeHtml(parseShiftTimes(location.shift).start)}"
-                  onchange="updateShiftTime('${escapeJs(location.id)}')"
-                />
-                <span aria-hidden="true">to</span>
-                <input
-                  type="time"
-                  aria-label="Shift end time"
-                  value="${escapeHtml(parseShiftTimes(location.shift).end)}"
-                  onchange="updateShiftTime('${escapeJs(location.id)}')"
-                />
-              </div>
-            </div>
-
-            <div class="field">
-              <label>Remarks</label>
-              <input
-                value="${escapeHtml(location.remarks || "")}"
-                placeholder="Optional"
-                oninput="updateLocation('${escapeJs(location.id)}', 'remarks', this.value)"
-              />
-            </div>
-
-            <button
-              type="button"
-              class="remove-location"
-              title="Remove location"
-              aria-label="Remove location"
-              onclick="removeLocation('${escapeJs(location.id)}')"
-            >×</button>
-          </div>
-
-          <div class="staff-title-row">
-            <h4>Staff assigned at this location</h4>
-            <button
-              type="button"
-              class="add-staff-btn"
-              onclick="addStaffRow('${escapeJs(location.id)}')"
-            >+ Add staff</button>
-          </div>
-
-          <div class="staff-list">
-            ${location.staff.map((staffEntry, staffIndex) =>
-              renderStaffRow(location, staffEntry, staffIndex)
-            ).join("")}
-          </div>
-        </article>
-      `).join("");
-      renderRosterMessage();
-    }
-
-    function renderStaffRow(location, staffEntry, staffIndex) {
-      const selectedElsewhere = getSelectedUsernames(location.id, staffIndex);
-
-      const options = state.staff.map(member => {
-        const disabled = selectedElsewhere.has(member.username) ? "disabled" : "";
-        const selected = member.username === staffEntry.username ? "selected" : "";
-
-        return `
-          <option value="${escapeHtml(member.username)}" ${selected} ${disabled}>
-            ${escapeHtml(member.name)}${member.employeeId ? ` · ${escapeHtml(member.employeeId)}` : ""}
-          </option>
-        `;
-      }).join("");
-
-      return `
-        <div class="staff-row">
-          <select
-            aria-label="Staff member"
-            onchange="updateStaff('${escapeJs(location.id)}', ${staffIndex}, 'username', this.value)"
-          >
-            <option value="">Select staff member</option>
-            ${options}
-          </select>
-
-          <input
-            value="${escapeHtml(staffEntry.duty || "")}"
-            placeholder="Duty (e.g. Reliever)"
-            aria-label="Duty or post"
-            oninput="updateStaff('${escapeJs(location.id)}', ${staffIndex}, 'duty', this.value)"
-          />
-
-          <button
-            type="button"
-            class="remove-staff"
-            title="Remove staff row"
-            aria-label="Remove staff row"
-            onclick="removeStaffRow('${escapeJs(location.id)}', ${staffIndex})"
-          >×</button>
-        </div>
-      `;
-    }
-
-    function getSelectedUsernames(exceptLocationId, exceptStaffIndex) {
-      const selected = new Set();
-
-      state.locations.forEach(location => {
-        location.staff.forEach((entry, index) => {
-          if (location.id === exceptLocationId && index === exceptStaffIndex) return;
-          if (entry.username) selected.add(entry.username);
-        });
-      });
-
-      return selected;
-    }
-
-    async function saveDailyRoster() {
-      const payload = buildRosterPayload();
-      const validationError = validateRoster(payload);
-
-      if (validationError) {
-        showDailyStatus(validationError, "error");
-        return;
-      }
-
-      setLoading(true);
-      showDailyStatus("Saving daily roster…", "info");
-
-      try {
-        const result = await api("saveDailyRoster", {
-          ...authParams(),
-          date: state.rosterDate,
-          supervisor: payload.supervisor,
-          rosterJson: JSON.stringify(payload.locations)
-        });
-
-        state.isDirty = false;
-        state.locations.forEach(location => {
-          if (!state.savedLocations.some(item =>
-            locationNameFromItem(item).toLowerCase() === location.locationName.toLowerCase()
-          )) {
-            state.savedLocations.push({ locationName: location.locationName });
-          }
-        });
-        $("saveHint").textContent = `Last saved ${new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit"
-        })}`;
-
-        showDailyStatus(result.message || "Daily roster saved successfully.", "success");
-        updateSummary();
-
-        await loadHomeRosters();
-        if (state.calendarMonth === state.rosterDate.slice(0, 7)) {
-          loadMonthlyRoster(true);
-        }
-      } catch (error) {
-        showDailyStatus(error.message, "error");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    function buildRosterPayload() {
-      return {
-        date: state.rosterDate,
-        supervisor: normaliseText(state.supervisor),
-        locations: state.locations.map(location => ({
-          locationName: normaliseText(location.locationName),
-          shift: normaliseText(location.shift),
-          remarks: normaliseText(location.remarks),
-          staff: location.staff
-            .filter(entry => entry.username)
-            .map(entry => ({
-              username: entry.username,
-              name: titleCaseName(entry.name || getStaffName(entry.username)),
-              duty: normaliseText(entry.duty)
-            }))
-        }))
-      };
-    }
-
-    function validateRoster(payload) {
-      if (!payload.date) return "Please choose a roster date.";
-      if (!payload.locations.length) return "Add at least one location.";
-
-      const locationNames = new Set();
-      const assignedUsers = new Set();
-
-      for (const location of payload.locations) {
-        if (!location.locationName) return "Every location must have a name.";
-
-        const locationKey = location.locationName.toLowerCase();
-        if (locationNames.has(locationKey)) {
-          return `Location "${location.locationName}" is added more than once.`;
-        }
-        locationNames.add(locationKey);
-
-        for (const member of location.staff) {
-          if (assignedUsers.has(member.username)) {
-            return `${member.name || member.username} is assigned more than once on this date.`;
-          }
-          assignedUsers.add(member.username);
-        }
-      }
-
-      return "";
-    }
-
-    function openSection(sectionId, button) {
+    function openSection(sectionId) {
       document.querySelectorAll(".section").forEach(section => {
         section.classList.toggle("active", section.id === sectionId);
       });
-
-      document.querySelectorAll("[data-section]").forEach(navButton => {
-        navButton.classList.toggle("active", navButton === button);
+      document.querySelectorAll("[data-section]").forEach(button => {
+        button.classList.toggle("active", button.dataset.section === sectionId);
       });
-
-      if (sectionId === "calendarSection") loadMonthlyRoster();
-      if (sectionId === "teamSection") renderTeamTable();
+      if (sectionId === "calendarSection") renderCalendar();
+      if (sectionId === "chatSection") loadChat();
     }
 
-    async function loadMonthlyRoster(silent = false) {
-      if (!silent) {
-        $("calendarGrid").innerHTML = '<div class="loader" style="grid-column:1/-1;">Loading calendar…</div>';
-      }
-
-      try {
-        const result = await api("getMonthlyRoster", {
-          ...authParams(),
-          month: state.calendarMonth
-        });
-
-        state.monthlyRows = Array.isArray(result.days) ? result.days : [];
-        renderCalendar();
-      } catch (error) {
-        $("calendarGrid").innerHTML =
-          `<div class="loader" style="grid-column:1/-1;">${escapeHtml(error.message)}</div>`;
-      }
-    }
-
-    function changeCalendarMonth(offset) {
-      const [year, month] = state.calendarMonth.split("-").map(Number);
-      const date = new Date(year, month - 1 + offset, 1);
-      state.calendarMonth = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
-      loadMonthlyRoster();
-    }
-
-    function renderCalendar() {
-      const [year, month] = state.calendarMonth.split("-").map(Number);
-      const first = new Date(year, month - 1, 1);
-      const last = new Date(year, month, 0);
-      const mondayOffset = (first.getDay() + 6) % 7;
-      const totalCells = Math.ceil((mondayOffset + last.getDate()) / 7) * 7;
-      const today = localDateKey(new Date());
-
-      $("calendarTitle").textContent = first.toLocaleDateString(undefined, {
-        month: "long",
-        year: "numeric"
-      });
-
-      const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-      let html = weekdays.map(day => `<div class="weekday">${day}</div>`).join("");
-
-      for (let cell = 0; cell < totalCells; cell++) {
-        const dayNumber = cell - mondayOffset + 1;
-        const inMonth = dayNumber >= 1 && dayNumber <= last.getDate();
-        const cellDate = new Date(year, month - 1, dayNumber);
-        const dateKey = localDateKey(cellDate);
-        const dayData = state.monthlyRows.find(item => item.date === dateKey);
-        const locations = dayData?.locations || [];
-        const classes = [
-          "calendar-day",
-          !inMonth ? "muted" : "",
-          dateKey === today ? "today" : "",
-          dateKey === state.rosterDate ? "selected" : ""
-        ].filter(Boolean).join(" ");
-
-        const visibleLocations = locations.slice(0, 3);
-        const remaining = locations.length - visibleLocations.length;
-
-        html += `
-          <div class="${classes}" onclick="openCalendarDate('${dateKey}')">
-            <div class="day-number">${cellDate.getDate()}</div>
-            ${visibleLocations.map(location => `
-              <div class="day-entry" title="${escapeHtml(location.locationName || "")}">
-                ${escapeHtml(location.locationName || "Location")}
-                ${Number.isFinite(location.staffCount) ? ` · ${location.staffCount}` : ""}
-              </div>
-            `).join("")}
-            ${remaining > 0 ? `<div class="day-entry more">+${remaining} more</div>` : ""}
-          </div>
-        `;
-      }
-
-      $("calendarGrid").innerHTML = html;
-    }
-
-    async function openCalendarDate(dateKey) {
-      state.rosterDate = dateKey;
-      const matchingRoster = state.homeRosters.find(roster => roster.date === dateKey);
-      if (matchingRoster) {
-        $("homeRosterDate").value = dateKey;
-        renderSelectedHomeRoster();
-      } else {
-        $("homeRosterSender").textContent = "";
-        $("homeRosterMessage").textContent = "No roster has been shared for this date yet.";
-      }
-
-      const dailyButton = document.querySelector('[data-section="dailySection"]');
-      openSection("dailySection", dailyButton);
-      renderWeekoffTables();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderTeamTable() {
-      renderWeekoffTable("teamTable", weekoffReferenceDate());
-    }
-
-    function weekoffReferenceDate() {
-      return state.rosterDate || $("homeRosterDate")?.value || localDateKey(new Date());
-    }
-
-    function getWeekoffRows(referenceDate) {
-      const monday = startOfWeek(referenceDate);
-      const weekKey = localDateKey(monday);
-
-      if (state.weekoffWeek !== weekKey) {
-        const storageKey = `msWeekoffs:${weekKey}`;
-        const activeUsernames = state.staff.map(member => member.username).sort();
-        let savedRows = [];
-
-        try {
-          savedRows = JSON.parse(localStorage.getItem(storageKey) || "[]");
-        } catch (error) {
-          savedRows = [];
-        }
-
-        const savedUsernames = Array.isArray(savedRows)
-          ? savedRows.map(member => member.username).sort()
-          : [];
-        const savedAssignmentsMatch = activeUsernames.length === savedUsernames.length &&
-          activeUsernames.every((username, index) => username === savedUsernames[index]);
-
-        if (savedAssignmentsMatch) {
-          state.weekoffRows = savedRows;
-        } else {
-          const shuffled = [...state.staff];
-          for (let index = shuffled.length - 1; index > 0; index--) {
-            const swapIndex = Math.floor(Math.random() * (index + 1));
-            [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-          }
-
-          const quotas = [7, 7, 7, 7, 7, 4, Math.max(0, shuffled.length - 39)];
-          let cursor = 0;
-          state.weekoffRows = shuffled.map(member => {
-            while (quotas[cursor] === 0 && cursor < quotas.length - 1) cursor++;
-            const offDay = cursor;
-            quotas[cursor]--;
-            return { name: member.name, username: member.username, offDay };
-          });
-
-          try {
-            localStorage.setItem(storageKey, JSON.stringify(state.weekoffRows));
-          } catch (error) {
-            // Keep the current preview even when browser storage is unavailable.
-          }
-        }
-        state.weekoffWeek = weekKey;
-      }
-
-      return { monday, rows: state.weekoffRows || [] };
-    }
-
-    function startOfWeek(dateKey) {
-      const date = parseDateKey(dateKey);
-      const daysSinceMonday = (date.getDay() + 6) % 7;
-      date.setDate(date.getDate() - daysSinceMonday);
-      return date;
-    }
-
-    function renderWeekoffTable(containerId, referenceDate) {
-      const container = $(containerId);
-      if (!container) return;
-      if (!state.staff.length) {
-        container.innerHTML = '<div class="loader">No active team members found.</div>';
-        return;
-      }
-
-      const { monday, rows } = getWeekoffRows(referenceDate);
-      const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-      const dates = days.map((_, index) => {
-        const date = new Date(monday);
-        date.setDate(monday.getDate() + index);
-        return localDateKey(date);
-      });
-      const weekLabel = `${formatShortDate(dates[0])} – ${formatShortDate(dates[6])}`;
-      if (containerId === "dailyWeekoffTable") {
-        $("dailyWeekoffTitle").textContent = `Team weekly offs · ${weekLabel}`;
-      }
-
-      container.innerHTML = `
-        <table class="weekoff-table">
-          <thead>
-            <tr>
-              <th rowspan="2">A · Team member</th>
-              <th rowspan="2">B · Week off</th>
-              ${days.map(day => `<th>${day}</th>`).join("")}
-            </tr>
-            <tr>${dates.map(date => `<th>${escapeHtml(formatShortDate(date))}</th>`).join("")}</tr>
-          </thead>
-          <tbody>
-            ${rows.map(member => `
-              <tr>
-                <td>${escapeHtml(member.name)}</td>
-                <td>${escapeHtml(days[member.offDay] || "—")}</td>
-                ${days.map((_, dayIndex) => `<td class="${member.offDay === dayIndex ? "weekoff-mark" : ""}">${member.offDay === dayIndex ? "WO" : ""}</td>`).join("")}
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderWeekoffTables() {
-      const date = weekoffReferenceDate();
-      renderWeekoffTable("dailyWeekoffTable", date);
-      renderWeekoffTable("teamTable", date);
-    }
-
-    function updateSummary() {
-      $("locationCount").textContent = state.locations.length;
-      $("assignedCount").textContent = countAssignedStaff();
-    }
-
-    function countAssignedStaff() {
-      return state.locations.reduce((total, location) => {
-        return total + location.staff.filter(item => item.username).length;
-      }, 0);
-    }
-
-    function markDirty() {
-      state.isDirty = true;
-      $("saveHint").textContent = "You have unsaved changes.";
-    }
-
-    function setLoading(loading) {
-      state.loading = loading;
-      $("saveRosterButton").disabled = loading;
-      $("copyPreviousButton").disabled = loading;
-      $("addLocationButton").disabled = loading;
-    }
-
-    function showDailyStatus(text, type) {
-      const element = $("dailyStatus");
-      element.textContent = text;
-      element.className = "status-strip";
-
-      if (text) {
-        element.classList.add("show", type || "info");
-      }
-    }
-
-    function showMessage(id, text, type) {
-      const element = $(id);
-      element.textContent = text;
-      element.className = "message";
-
-      if (text && type) element.classList.add(type);
-    }
-
-    function normaliseLocations(locations) {
-      return locations.map(location => ({
-        id: location.id || createId(),
-        locationName: normaliseText(location.locationName || location.location),
-        shift: normaliseText(location.shift),
-        remarks: normaliseText(location.remarks),
-        staff: Array.isArray(location.staff) && location.staff.length
-          ? location.staff.map(entry => ({
-              username: normaliseText(entry.username),
-              name: normaliseText(entry.name),
-              duty: normaliseText(entry.duty)
-            }))
-          : [{ username: "", name: "", duty: "" }]
-      }));
-    }
-
-    function getStaffName(username) {
-      return state.staff.find(member => member.username === username)?.name || "";
-    }
-
-    function locationNameFromItem(item) {
-      return normaliseText(
-        typeof item === "string"
-          ? item
-          : item.locationName || item.name || item.location
-      );
-    }
-
-    function normaliseText(value) {
-      return String(value ?? "").trim();
-    }
-
-    function titleCaseName(value) {
-      return normaliseText(value)
-        .toLocaleLowerCase()
-        .split(/\s+/)
-        .map(word => word ? word.charAt(0).toLocaleUpperCase() + word.slice(1) : "")
-        .join(" ");
-    }
-
-    function validatePassword(value) {
-      return /^\d{1,5}$/.test(value);
-    }
-
-    function authParams() {
-      return {
-        username: state.user.username,
-        password: state.passwordHash
-      };
+    function auth() {
+      return { username: state.user.username, password: state.password };
     }
 
     function api(action, params = {}) {
-      if (!API_URL || API_URL.includes("REPLACE_WITH")) {
-        return Promise.reject(
-          new Error("Add your deployed Google Apps Script URL to API_URL in index.html.")
-        );
-      }
-
       return new Promise((resolve, reject) => {
-        const callback = `msCallback${Date.now()}${Math.floor(Math.random() * 10000)}`;
+        const callback = `msCb${Date.now()}${Math.random().toString(16).slice(2)}`;
         const script = document.createElement("script");
         const timer = setTimeout(() => {
           cleanup();
           reject(new Error("The server did not respond. Please try again."));
-        }, 45000);
+        }, 30000);
 
         function cleanup() {
           clearTimeout(timer);
@@ -2767,75 +546,260 @@
           script.remove();
         }
 
-        window[callback] = result => {
+        window[callback] = data => {
           cleanup();
-
-          if (result && result.success) {
-            resolve(result);
-          } else {
-            reject(new Error(result?.message || "Request failed."));
-          }
+          if (data?.success) resolve(data);
+          else reject(new Error(data?.message || "Request failed."));
         };
-
         script.onerror = () => {
           cleanup();
           reject(new Error("Could not connect to the roster server."));
         };
-
-        const query = new URLSearchParams({
-          action,
-          callback,
-          ...params
-        });
-
-        script.src = `${API_URL}?${query.toString()}`;
+        script.src = `${API_URL}?${new URLSearchParams({ action, callback, ...params })}`;
         document.body.appendChild(script);
       });
     }
 
-    async function sha256(value) {
-      const bytes = new TextEncoder().encode(value);
-      const hash = await crypto.subtle.digest("SHA-256", bytes);
+    async function loadRosters() {
+      try {
+        const result = await api("getSharedRosters", auth());
+        state.rosters = result.rosters || [];
+        renderRosters();
+        renderCalendar();
+      } catch (error) {
+        const message = `<div class="empty">${escapeHtml(error.message)}</div>`;
+        $("homeRosters").innerHTML = message;
+        $("allRosters").innerHTML = message;
+      }
+    }
 
-      return [...new Uint8Array(hash)]
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
+    function renderRosters() {
+      const makeCard = (roster, showTime = true) => `
+        <article class="roster-card">
+          <div class="roster-card-head">
+            <h3>${escapeHtml(longDate(roster.date))}${roster.supervisor ? ` · Supervisor: ${escapeHtml(roster.supervisor)}` : ""}</h3>
+            <span class="anon">${escapeHtml(roster.senderLabel || "Anonymous")}${showTime && roster.sentAt ? ` · ${escapeHtml(formatDateTime(roster.sentAt))}` : ""}</span>
+          </div>
+          <pre class="roster-text">${escapeHtml(roster.message)}</pre>
+        </article>`;
+
+      $("homeRosters").innerHTML = state.rosters.slice(0, 3).map(item => makeCard(item, false)).join("")
+        || '<div class="empty">No roster messages have been shared yet.</div>';
+      $("allRosters").innerHTML = state.rosters.map(item => makeCard(item)).join("")
+        || '<div class="empty">No roster messages have been shared yet.</div>';
+    }
+
+    function detectDate() {
+      const text = $("rosterMessage").value;
+      const iso = text.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
+      let parts = null;
+
+      if (iso) {
+        parts = [+iso[1], +iso[2], +iso[3]];
+      } else {
+        const dmy = text.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})\b/);
+        if (dmy) parts = [+dmy[3], +dmy[2], +dmy[1]];
+      }
+
+      if (parts) {
+        const [year, month, day] = parts;
+        const date = new Date(year, month - 1, day);
+        if (date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day) {
+          $("rosterDate").value = localDateKey(date);
+          $("dateHint").textContent = "Date detected from the pasted message. Please confirm it is correct.";
+          return;
+        }
+      }
+      $("dateHint").textContent = "No unambiguous date found; select the roster date above.";
+    }
+
+    async function shareRoster(event) {
+      event.preventDefault();
+      const button = $("shareButton");
+      button.disabled = true;
+      setStatus("shareStatus", "Sharing roster…");
+
+      try {
+        await api("saveSharedRoster", {
+          ...auth(),
+          date: $("rosterDate").value,
+          supervisor: $("supervisorName").value.trim(),
+          message: $("rosterMessage").value.trim()
+        });
+        $("rosterMessage").value = "";
+        $("supervisorName").value = "";
+        setStatus("shareStatus", "Roster shared with the team.", "success");
+        await loadRosters();
+        openSection("rostersSection");
+      } catch (error) {
+        setStatus("shareStatus", error.message, "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function downloadRosters() {
+      if (!state.rosters.length) {
+        alert("There are no rosters to download.");
+        return;
+      }
+      const rows = [
+        ["Roster date", "Shared at", "Anonymous label", "Supervisor", "Original message"],
+        ...state.rosters.map(roster => [
+          roster.date,
+          roster.sentAt || "",
+          roster.senderLabel || "Anonymous",
+          roster.supervisor || "",
+          roster.message
+        ])
+      ];
+      const csv = rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "majdur-sena-rosters.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function csvCell(value) {
+      let text = String(value ?? "");
+      if (/^[=+@-]/.test(text)) text = "'" + text;
+      return `"${text.replaceAll('"', '""')}"`;
+    }
+
+    function renderCalendar() {
+      const [year, month] = state.month.split("-").map(Number);
+      const first = new Date(year, month - 1, 1);
+      const last = new Date(year, month, 0);
+      const offset = (first.getDay() + 6) % 7;
+      const names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      $("calendarTitle").textContent = first.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+
+      let html = names.map(name => `<div class="calendar-cell header">${name}</div>`).join("");
+      const cellCount = Math.ceil((offset + last.getDate()) / 7) * 7;
+      for (let index = 0; index < cellCount; index++) {
+        const day = index - offset + 1;
+        const date = new Date(year, month - 1, day);
+        const key = localDateKey(date);
+        const inMonth = day > 0 && day <= last.getDate();
+        const hasRoster = state.rosters.some(roster => roster.date === key);
+        html += `<div class="calendar-cell ${inMonth ? "" : "muted"} ${hasRoster ? "has-roster" : ""}">
+          <button type="button" ${hasRoster ? `data-roster-date="${key}"` : "disabled"}>${date.getDate()}</button>
+          ${hasRoster ? '<span class="calendar-event">Roster shared</span>' : ""}
+        </div>`;
+      }
+      $("calendarGrid").innerHTML = html;
+      $("calendarGrid").querySelectorAll("[data-roster-date]").forEach(button => {
+        button.addEventListener("click", () => showRosterDate(button.dataset.rosterDate));
+      });
+    }
+
+    function shiftMonth(delta) {
+      const [year, month] = state.month.split("-").map(Number);
+      const date = new Date(year, month - 1 + delta, 1);
+      state.month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+      renderCalendar();
+    }
+
+    function showRosterDate(dateKey) {
+      const rosterIndex = state.rosters.findIndex(roster => roster.date === dateKey);
+      if (rosterIndex < 0) return;
+      openSection("rostersSection");
+      document.querySelectorAll("#allRosters .roster-card")[rosterIndex]?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function loadTeam() {
+      try {
+        const result = await api("getBootstrap", auth());
+        state.team = result.staff || [];
+        const rows = state.team.map(member => `
+          <tr>
+            <td>${escapeHtml(member.name)}</td>
+            <td>${escapeHtml(member.employeeId || "—")}</td>
+            <td>${escapeHtml(member.role || "Team")}</td>
+          </tr>`).join("");
+        $("teamTable").innerHTML = rows
+          ? `<table><thead><tr><th>Name</th><th>Employee ID</th><th>Role</th></tr></thead><tbody>${rows}</tbody></table>`
+          : '<div class="empty">No active team members found.</div>';
+      } catch (error) {
+        $("teamTable").innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`;
+      }
+    }
+
+    async function loadChat() {
+      if (!state.user) return;
+      try {
+        const result = await api("getChatMessages", auth());
+        renderChat(result.messages || []);
+        setStatus("chatStatus", "");
+      } catch (error) {
+        setStatus("chatStatus", error.message, "error");
+      }
+    }
+
+    function renderChat(messages) {
+      const container = $("chatMessages");
+      if (!messages.length) {
+        container.innerHTML = '<div class="empty">No messages yet. Start the conversation.</div>';
+        return;
+      }
+      container.innerHTML = messages.map(message => `
+        <article class="chat-item ${message.isMine ? "mine" : ""}">
+          <div class="chat-author">${escapeHtml(message.displayName || "Anonymous")}</div>
+          <p>${escapeHtml(message.text)}</p>
+          <time>${escapeHtml(formatDateTime(message.createdAt))}</time>
+        </article>`).join("");
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function sendChat(event) {
+      event.preventDefault();
+      const input = $("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const button = $("chatForm").querySelector("button");
+      button.disabled = true;
+      setStatus("chatStatus", "Sending…");
+      try {
+        await api("sendChatMessage", { ...auth(), text });
+        input.value = "";
+        await loadChat();
+      } catch (error) {
+        setStatus("chatStatus", error.message, "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function setStatus(id, text, type = "") {
+      const node = $(id);
+      node.textContent = text;
+      node.className = `status${type ? ` ${type}` : ""}`;
     }
 
     function localDateKey(date) {
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, "0");
-      const day = String(date.getDate()).padStart(2, "0");
-      return `${year}-${month}-${day}`;
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
     }
 
-    function formatLongDate(dateKey) {
-      const date = parseDateKey(dateKey);
-      return date.toLocaleDateString(undefined, {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
+    function longDate(key) {
+      const [year, month, day] = key.split("-").map(Number);
+      return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
       });
     }
 
-    function formatShortDate(dateKey) {
-      const date = parseDateKey(dateKey);
-      return date.toLocaleDateString(undefined, {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-      });
+    function formatDateTime(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? String(value)
+        : date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
     }
 
-    function parseDateKey(dateKey) {
-      const [year, month, day] = dateKey.split("-").map(Number);
-      return new Date(year, month - 1, day);
-    }
-
-    function createId() {
-      if (window.crypto?.randomUUID) return crypto.randomUUID();
-      return `loc-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    async function sha256(value) {
+      const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+      return [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, "0")).join("");
     }
 
     function escapeHtml(value) {
@@ -2846,25 +810,6 @@
         .replaceAll('"', "&quot;")
         .replaceAll("'", "&#039;");
     }
-
-    function escapeJs(value) {
-      return String(value ?? "")
-        .replaceAll("\\", "\\\\")
-        .replaceAll("'", "\\'");
-    }
-
-    /*
-      These functions are referenced by inline event handlers generated in
-      renderLocations() and renderCalendar(), so they must remain global.
-    */
-    window.updateLocation = updateLocation;
-    window.updateShiftTime = updateShiftTime;
-    window.handleLocationSelection = handleLocationSelection;
-    window.updateStaff = updateStaff;
-    window.removeLocation = removeLocation;
-    window.addStaffRow = addStaffRow;
-    window.removeStaffRow = removeStaffRow;
-    window.openCalendarDate = openCalendarDate;
   </script>
 </body>
 </html>
